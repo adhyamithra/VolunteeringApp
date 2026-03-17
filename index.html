@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Volunteering App</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons for UI enhancement -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <main class="app-container">
+        
+        <header class="app-header">
+            <h1><i class="ph ph-hands-clapping"></i> The Volunteering App</h1>
+            <p>Join hands to make our community a better place.</p>
+        </header>
+
+        <form id="volunteerForm" class="volunteer-form">
+            <!-- User Info Section -->
+            <section class="form-section fade-in">
+                <h2>1. About You</h2>
+                
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="25" min="1" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <div class="select-wrapper">
+                            <select id="gender" name="gender" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                                <option value="prefer_not_to_say">Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="contact">Contact Number</label>
+                    <input type="tel" id="contact" name="contact" placeholder="+1 (555) 000-0000" required>
+                </div>
+            </section>
+
+            <!-- Program Selection Section -->
+            <section class="form-section fade-in delay-1">
+                <h2>2. Select a Program</h2>
+                
+                <div class="program-grid" id="programOptions">
+                    <!-- Cards will be injected by JS -->
+                </div>
+
+                <div class="custom-program-toggle">
+                    <input type="checkbox" id="enableCustom">
+                    <label for="enableCustom">Or enter a custom program name</label>
+                </div>
+                
+                <div class="input-group custom-program-input hidden" id="customInputWrapper">
+                    <label for="customProgram">Custom Program Name</label>
+                    <input type="text" id="customProgram" name="customProgram" placeholder="e.g. Local Library Tutoring">
+                </div>
+            </section>
+
+            <!-- Dynamic Details -->
+            <section class="details-section fade-in delay-2">
+                <h3>Event Details</h3>
+                <p id="eventDetailsText">Select a program above to see its details.</p>
+            </section>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn fade-in delay-3">
+                <span>Volunteer Now!</span>
+                <i class="ph ph-arrow-right"></i>
+            </button>
+        </form>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="ph-fill ph-check-circle"></i></div>
+            <h2>Registration Successful!</h2>
+            <p id="modalMessage"></p>
+            <button id="closeModal" class="modal-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
